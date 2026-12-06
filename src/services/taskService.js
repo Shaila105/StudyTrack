@@ -1,4 +1,4 @@
-
+const taskEvents = require("../events/taskEvents");
 const taskRepository = require("../repositories/taskRepository");
 
 function validateTask(task) {
@@ -41,8 +41,17 @@ async function createTask(task) {
 
     return await taskRepository.create(task);
 }
+async function completeTask(id) {
+    const affectedRows = await taskRepository.updateStatus(id, "completed");
 
+    if (affectedRows > 0) {
+        taskEvents.emit("taskCompleted", Number(id));
+    }
+
+    return affectedRows;
+}
 module.exports = {
     validateTask,
-    createTask
+    createTask,
+    completeTask
 };

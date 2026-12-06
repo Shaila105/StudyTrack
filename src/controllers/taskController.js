@@ -1,3 +1,4 @@
+const priorityService = require("../services/priorityService");
 const { createTask, validateTask } = require("../services/taskService");
 
 const taskRepository = require("../repositories/taskRepository");
@@ -100,4 +101,49 @@ async function deleteTask(req, res) {
         });
     }
 }
-module.exports = { addTask, getTasks, updateTask, deleteTask };
+
+// Complete a task and notify observers
+async function completeTask(req, res) {
+    try {
+        const affectedRows = await taskService.completeTask(req.params.id);
+
+        if (affectedRows === 0) {
+            return res.status(404).json({
+                message: "Task not found or already completed"
+            });
+        }
+
+        res.status(200).json({
+            message: "Task completed successfully"
+        });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Internal server error" });
+    }
+}
+
+// Calculate task priorities using the selected strategy
+async function getTaskPriorities(req, res) {
+    try {
+        const strategy = req.query.strategy || "deadline";
+        const tasks = await taskRepository.findAll();
+
+        const prioritizedTasks = tasks.map(task =>
+            priorityService.calculatePriority(task, strategy)
+        );
+
+        res.status(200).json({
+            strategy,
+            data: prioritizedTasks
+        });
+    } catch (error) {
+        if (error.message === "Invalid priority strategy") {
+            return res.status(400).json({ message: error.message });
+        }
+
+        console.error(error);
+        res.status(500).json({ message: "Internal server error" });
+    }
+}
+module.exports = { addTask, getTasks, updateTask, deleteTask, completeTask,
+    getTaskPriorities };

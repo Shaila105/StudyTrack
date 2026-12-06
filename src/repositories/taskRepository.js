@@ -50,4 +50,13 @@ async function remove(id) {
 
     return result.affectedRows;
 }
-module.exports = { create, findAll, update, remove };
+
+async function updateStatus(id, status) {
+    const [result] = await db.execute(
+        "UPDATE tasks SET status = ? WHERE id = ?",
+        [status, id]
+    );
+
+    return result.affectedRows;
+}
+module.exports = { create, findAll, update, remove, updateStatus };
