@@ -1,12 +1,12 @@
 
+const taskRepository = require("../repositories/taskRepository");
+
 function validateTask(task) {
 
-    // Check whether task exists
     if (!task || typeof task !== "object") {
         return false;
     }
 
-    // Check task title
     if (
         typeof task.title !== "string" ||
         task.title.trim() === ""
@@ -14,12 +14,10 @@ function validateTask(task) {
         return false;
     }
 
-    // Check due date
     if (!task.dueDate || typeof task.dueDate !== "string") {
         return false;
     }
 
-    // Check date format and validity (YYYY-MM-DD)
     const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
     if (!datePattern.test(task.dueDate)) {
@@ -35,4 +33,16 @@ function validateTask(task) {
     return true;
 }
 
-module.exports = { validateTask };
+async function createTask(task) {
+
+    if (!validateTask(task)) {
+        throw new Error("Invalid task data");
+    }
+
+    return await taskRepository.create(task);
+}
+
+module.exports = {
+    validateTask,
+    createTask
+};
