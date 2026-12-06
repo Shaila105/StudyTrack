@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyTrack | Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <h2 class="logo">StudyTrack</h2>
+
+            <nav>
+                <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+                <button class="nav-btn" data-page="tasks">Tasks</button>
+                <button class="nav-btn" data-page="subjects">Subjects</button>
+                <button class="nav-btn" data-page="sessions">Study Sessions</button>
+                <button class="nav-btn" data-page="profile">Student Profile</button>
+                <button class="nav-btn" data-page="progress">Progress</button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1 id="page-title">Dashboard</h1>
+                    <p>Organize your studies. Track your progress.</p>
+                </div>
+            </header>
+
+            <section id="dashboard" class="page active">
+                <h2>Welcome to StudyTrack!</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Tasks</h3>
+                        <p id="total-tasks">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Completed Tasks</h3>
+                        <p id="completed-tasks">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Study Time</h3>
+                        <p id="study-time">0 min</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Total Subjects</h3>
+                        <p id="total-subjects">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tasks" class="page">
+                <h2>Task Management</h2>
+
+                <form id="task-form">
+                    <input type="text" id="task-title" placeholder="Task title" required>
+                    <textarea id="task-description" placeholder="Description"></textarea>
+                    <input type="date" id="task-date" required>
+                    <button type="submit">Add Task</button>
+                </form>
+
+                <div id="task-list"></div>
+            </section>
+
+            <section id="subjects" class="page">
+                <h2>Subject Management</h2>
+
+                <form id="subject-form">
+                    <input type="text" id="subject-name" placeholder="Subject name" required>
+                    <input type="text" id="subject-code" placeholder="Subject code" required>
+                    <textarea id="subject-description" placeholder="Description"></textarea>
+                    <button type="submit">Add Subject</button>
+                </form>
+
+                <div id="subject-list"></div>
+            </section>
+
+            <section id="sessions" class="page">
+                <h2>Study Session Management</h2>
+
+                <form id="session-form">
+                    <select id="session-subject">
+                        <option value="">Select Subject (Optional)</option>
+                    </select>
+
+                    <input type="text" id="session-topic" placeholder="Study topic" required>
+                    <input type="date" id="session-date" required>
+                    <input type="number" id="session-duration" placeholder="Duration (minutes)" min="1" required>
+                    <textarea id="session-notes" placeholder="Notes"></textarea>
+                    <button type="submit">Add Study Session</button>
+                </form>
+
+                <div id="session-list"></div>
+            </section>
+
+            <section id="profile" class="page">
+                <h2>Student Profile</h2>
+
+                <form id="profile-form">
+                    <input type="text" id="profile-name" placeholder="Full name" required>
+                    <input type="text" id="profile-student-id" placeholder="Student ID" required>
+                    <input type="text" id="profile-department" placeholder="Department" required>
+                    <input type="text" id="profile-semester" placeholder="Semester">
+                    <input type="email" id="profile-email" placeholder="Email">
+                    <button type="submit">Save Profile</button>
+                </form>
+
+                <div id="profile-details"></div>
+            </section>
+
+            <section id="progress" class="page">
+                <h2>Study Progress</h2>
+                <div id="progress-details"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
