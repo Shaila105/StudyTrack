@@ -1,5 +1,9 @@
 const priorityService = require("../services/priorityService");
-const { createTask, validateTask } = require("../services/taskService");
+const {
+    createTask,
+    validateTask,
+    completeTask: completeTaskService
+} = require("../services/taskService");
 
 const taskRepository = require("../repositories/taskRepository");
 
@@ -105,8 +109,7 @@ async function deleteTask(req, res) {
 // Complete a task and notify observers
 async function completeTask(req, res) {
     try {
-        const affectedRows = await taskService.completeTask(req.params.id);
-
+        const affectedRows = await completeTaskService(req.params.id);
         if (affectedRows === 0) {
             return res.status(404).json({
                 message: "Task not found or already completed"

@@ -45,7 +45,11 @@ async function completeTask(id) {
     const affectedRows = await taskRepository.updateStatus(id, "completed");
 
     if (affectedRows > 0) {
-        taskEvents.emit("taskCompleted", Number(id));
+        try {
+            taskEvents.emit("taskCompleted", Number(id));
+        } catch (error) {
+            console.error("Progress observer error:", error);
+        }
     }
 
     return affectedRows;
